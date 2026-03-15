@@ -1,5 +1,5 @@
 {
-  "name": "dotenv-guard",
+  "name": "@scuton/dotenv-guard",
   "version": "1.0.0",
   "description": "Validate env vars, sync .env with .env.example, prevent secret leaks. Zero dependencies.",
   "main": "dist/index.js",
