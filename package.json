@@ -1,0 +1,49 @@
+{
+  "name": "dotenv-guard",
+  "version": "1.0.0",
+  "description": "Validate env vars, sync .env with .env.example, prevent secret leaks. Zero dependencies.",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "dotenv-guard": "dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    },
+    "./auto": {
+      "import": "./dist/auto.mjs",
+      "require": "./dist/auto.js"
+    }
+  },
+  "scripts": {
+    "build": "tsup src/index.ts src/cli.ts src/auto.ts --format cjs,esm --dts --clean",
+    "dev": "tsup src/index.ts src/cli.ts src/auto.ts --format cjs,esm --watch",
+    "test": "vitest",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "dotenv", "env", "environment", "variables", "validation",
+    "guard", "security", "secrets", "leak-prevention", "config",
+    "typescript", "cli", "zero-dependency"
+  ],
+  "author": "Scuton Technology <info@scuton.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/scuton-technology/dotenv-guard.git"
+  },
+  "homepage": "https://github.com/scuton-technology/dotenv-guard",
+  "engines": {
+    "node": ">=16"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "tsup": "^8.0.0",
+    "vitest": "^2.0.0",
+    "@types/node": "^20.0.0"
+  }
+}
